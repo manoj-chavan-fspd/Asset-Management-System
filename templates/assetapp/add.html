@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Asset</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .form-container { max-width: 400px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h3 { text-align: center; color: #333; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .submit-btn { width: 100%; background-color: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; }
+        .submit-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h3>Add New Machine</h3>
+        <form method="POST">
+            {% csrf_token %}
+            
+            <label>Asset Description</label>
+            <input type="text" name="name" placeholder="e.g. Back-Hoe Loader" required>
+
+           
+
+            <label>Make</label>
+            <input type="text" name="m_make" placeholder="e.g. JCB" required>
+
+            <label>Model</label>
+            <input type="text" name="m_model" placeholder="e.g. JCB 3DX" required>
+
+            <label>Registration No.</label>
+            <input type="text" name= 'reg_no' placeholder="e.g. MH04BG0956" required>
+            
+            <label>Asset Category</label>
+            <select name="category">
+                <option value="Mechanical">Mechanical</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Hybrid">Hybrid</option>
+            </select>
+            
+            <label>Purchase Date</label>
+            <input type="date" name="pdate" required>
+
+            <label>Maintenance Date</label>
+            <input type="date" name= "mdate" required>
+            
+            <button type="submit" class="submit-btn">Save Asset</button>
+            <a href="{% url 'asset_list' %}" class="back-link">← Cancel & Go Back</a>
+        </form>
+    </div>
+</body>
+</html>
